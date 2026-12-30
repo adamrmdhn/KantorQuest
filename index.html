@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#251e39">
+<title>Kantor Quest • Menara Oyen</title>
+<meta name="description" content="Mainkan simulator karier pixel art. Kerjakan tugas, berteman dengan rekan kantor dan raih kursi CEO.">
+<link rel="preload" as="font" type="font/woff" crossorigin href="byte.woff">
+<link rel="preload" as="image" href="kota.webp">
+<script defer src="pixels.js"></script>
+<script defer src="art.js"></script>
+<script defer src="office.js"></script>
+<script defer src="rooms.js"></script>
+<script defer src="game.js"></script>
+<script defer src="quest.js"></script>
+<script defer src="games.js"></script>
+<script defer src="world.js"></script>
+<script defer src="tower.js"></script>
+<link rel="stylesheet" href="kantor-v4.css">
+</head>
+<body>
+<main id="game" class="skyline">
+ <div id="skyView" aria-label="Menara kantor tiga lantai">
+  <canvas id="city"></canvas>
+  <div id="floors"></div>
+ </div>
+ <div id="room">
+   <canvas id="map" aria-label="Kantor interaktif. Ketuk lantai untuk berjalan atau gunakan tombol panah dan WASD."></canvas>
+ </div>
+ <div id="hud">
+    <button class="panel" id="profile" data-a="career" aria-label="Profil dan karier">
+      <div class="avatar"></div>
+      <div class="identity"><div class="jobline"><span id="job"></span><small id="lvl"></small></div><div class="track"><div id="progress"></div></div><div class="xpdeets" id="xp"></div></div>
+    </button>
+    <button class="panel" id="date" data-a="day" aria-label="Jadwal hari ini"><span id="weather"></span><span id="day"></span><span id="time"></span></button>
+    <button class="panel" id="ledger" data-a="ledger" aria-label="Kas kantor dan pendapatan"><i data-i="coin"></i><div><span id="earnTxt"></span><small id="incTxt"></small></div><span class="fill"><b id="incomeBar"></b></span></button>
+    <div id="funds">
+     <button class="panel" id="money" data-a="shop" aria-label="Saldo dan toko"><i data-i="coin"></i><span id="saldo"></span></button>
+     <button class="panel" id="energy" data-a="rest" aria-label="Energi dan istirahat"><i data-i="bolt"></i><span id="battery"><b id="charge"></b><span id="stamina"></span></span></button>
+    </div>
+    <div id="preferences"><button class="panel" id="audio" data-a="sound" aria-label="Musik"></button><button class="panel" data-a="options" aria-label="Pengaturan"><i data-i="gear"></i></button></div>
+ </div>
+ <nav id="side" aria-label="Menu kantor">
+    <button data-a="office" class="panel"><i data-i="building"></i>Kantor<span id="teamPing"></span></button>
+    <button data-a="missions" class="panel"><i data-i="clip"></i>Misi<span id="notice"></span></button>
+    <button data-a="career" class="panel"><i data-i="cup"></i>Karier<span id="raise"></span></button>
+    <button data-a="shop" class="panel"><i data-i="shop"></i>Toko</button>
+ </nav>
+ <nav id="skyControls" aria-label="Aktivitas menara">
+   <button class="panel orange" id="towerQuest" data-a="field"><i data-i="bolt"></i>Quest</button>
+   <button class="panel yellow" id="courier" data-a="express"><i data-i="oyen"></i><span><b id="sendLabel">Kirim</b><small id="orderLabel">Oyen</small></span></button>
+   <button class="panel green" id="enterRoom" data-a="view"><i data-i="walk"></i>Jelajah</button>
+ </nav>
+ <nav id="moves" aria-label="Kontrol peta">
+  <button class="panel" data-a="errand" aria-label="Titipan kantor" title="Titipan kantor"><i data-i="parcel"></i><span id="errandTxt">Titipan</span></button>
+  <button class="panel" id="auto" data-a="auto" aria-label="Patroli otomatis" aria-pressed="false" title="Patroli otomatis">Auto</button>
+  <button class="panel blue" id="toTower" data-a="view" title="Kembali ke menara"><i data-i="building"></i>Menara</button>
+  <button class="panel" data-a="zoomin" aria-label="Perbesar" title="Perbesar">+</button>
+  <button class="panel" data-a="zoomout" aria-label="Perkecil" title="Perkecil">−</button>
+ </nav>
+ <nav id="roomTools" aria-label="Kontrol ruangan">
+  <button class="panel blue" data-a="lift"><i data-i="building"></i><span id="locationName">Lift</span></button>
+  <button class="panel yellow" data-a="decorShop"><i data-i="table"></i>Perabot</button>
+  <button class="panel orange" data-a="field"><i data-i="bolt"></i>Quest</button>
+ </nav>
+ <div id="passage" hidden><span id="liftFloor"></span></div>
+ <div id="welcome"><span id="tutorial">Ketuk lantai untuk berjalan</span></div>
+ <nav id="actions" aria-label="Aktivitas">
+    <button class="panel yellow" data-a="work"><i data-i="bag"></i>Kerja</button>
+    <button class="panel blue" data-a="study"><i data-i="book"></i>Belajar</button>
+    <button class="panel green" data-a="talk"><i data-i="chat"></i>Ngobrol</button>
+    <button class="panel orange" data-a="rest"><i data-i="coffee"></i>Istirahat</button>
+    <button class="panel purple" data-a="home"><i data-i="home"></i>Pulang</button>
+ </nav>
+</main>
+<dialog id="modal" aria-labelledby="title"><div id="dialogInner"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><div id="fx"></div>
+<audio id="music" loop preload="none" src="kantor.mp3"></audio>
+</body>
+</html>
